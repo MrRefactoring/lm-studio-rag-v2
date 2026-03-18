@@ -1,10 +1,10 @@
 import { type PluginContext } from "@lmstudio/sdk";
 import { configSchematics } from "./config";
 import { preprocess } from "./promptPreprocessor";
+import { toolsProvider } from "./toolsProvider";
 
 export async function main(context: PluginContext) {
-    // Register the configuration schematics.
-    context.withConfigSchematics(configSchematics);
-    // Register the promptPreprocessor.
-    context.withPromptPreprocessor(preprocess);
+  context.withConfigSchematics(configSchematics);
+  context.withPromptPreprocessor(preprocess);
+  context.withToolsProvider(toolsProvider);
 }

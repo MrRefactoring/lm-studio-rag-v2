@@ -1,2 +1,7 @@
-.lmstudio
-node_modules
+.idea/
+.lmstudio/
+node_modules/
+
+.DS_Store
+.env
+*.log

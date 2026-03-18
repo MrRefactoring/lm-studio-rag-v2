@@ -2,34 +2,69 @@ import { createConfigSchematics } from "@lmstudio/sdk";
 
 export const configSchematics = createConfigSchematics()
     .field(
-        "directories",
+        "email",
         "string",
         {
-            displayName: "Scan Directories",
-            subtitle: "Comma-separated list of directories to scan for files. Use absolute paths.",
-            placeholder: "/path/to/dir1,/path/to/dir2"
+            displayName: "Confluence Email",
+            subtitle: "Confluence account email for API authentication.",
+            placeholder: "user@example.com"
         },
         ""
     )
     .field(
-        "exclude",
+        "password",
         "string",
         {
-            displayName: "Exclude files and directories",
-            subtitle: "Comma-separated list of word to exclude from the scan",
-            placeholder: "file_name,dir_name"
+            displayName: "Confluence API Token",
+            subtitle: "API token used with the email field for Confluence basic auth.",
+            placeholder: "ATATT...",
+            isProtected: true,
         },
         ""
     )
     .field(
-        "extensions",
+        "spaceName",
         "string",
         {
-            displayName: "File Extensions",
-            subtitle: "Comma-separated list of file extensions to include (e.g., .txt,.md)",
-            placeholder: ".txt,.md,.pdf"
+            displayName: "Confluence Space Key",
+            subtitle: "Space key to ingest.",
+            placeholder: "TEAM"
         },
         ""
+    )
+    .field(
+        "confluenceBaseUrl",
+        "string",
+        {
+            displayName: "Confluence Base URL",
+            subtitle: "Confluence base URL.",
+            placeholder: "https://your-domain.atlassian.net"
+        },
+        ""
+    )
+    .field(
+        "cacheDirectory",
+        "string",
+        {
+            displayName: "Cache directory",
+            subtitle:
+                "Folder for downloaded pages (absolute path). Empty = user home .confluence-rag",
+            placeholder: "C:\\Users\\You\\confluence-rag-cache",
+        },
+        "",
+    )
+    .field(
+        "syncIntervalMinutes",
+        "numeric",
+        {
+            int: true,
+            min: 1,
+            max: 60,
+            displayName: "Sync Interval (minutes)",
+            subtitle: "Background incremental sync interval.",
+            slider: { min: 1, max: 60, step: 1 },
+        },
+        5,
     )
     .field(
         "retrievalLimit",
@@ -39,9 +74,35 @@ export const configSchematics = createConfigSchematics()
             min: 1,
             displayName: "Retrieval Limit",
             subtitle: "When retrieval is triggered, this is the maximum number of chunks to return.",
-            slider: { min: 1, max: 10, step: 1 },
+            slider: { min: 1, max: 30, step: 1 },
         },
-        3,
+        5,
+    )
+    .field(
+        "chunkSize",
+        "numeric",
+        {
+            int: true,
+            min: 256,
+            max: 2048,
+            displayName: "Chunk Size",
+            subtitle: "Retrieval chunk size in tokens.",
+            slider: { min: 256, max: 2048, step: 128 },
+        },
+        1024,
+    )
+    .field(
+        "chunkOverlap",
+        "numeric",
+        {
+            int: true,
+            min: 0,
+            max: 512,
+            displayName: "Chunk Overlap",
+            subtitle: "Token overlap between neighboring chunks.",
+            slider: { min: 0, max: 512, step: 50 },
+        },
+        200,
     )
     .field(
         "retrievalAffinityThreshold",
@@ -79,9 +140,9 @@ export const configSchematics = createConfigSchematics()
         "string",
         {
             displayName: "Inject Full Content - File Template",
-            subtitle: "Template for each file. Use {fileName} for filename and {content} for file content.",
+            subtitle: "Template for each file. Use {fileName}, {hierarchy}, and {content}.",
         },
-        "\\n\\n** {fileName} full content **\\n\\n{content}\\n\\n** end of {fileName} **\\n\\n"
+        "\\n\\n** {fileName} ({hierarchy}) full content **\\n\\n{content}\\n\\n** end of {fileName} **\\n\\n"
     )
     .field(
         "injectFullContentFooter",

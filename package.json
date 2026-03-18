@@ -5,15 +5,23 @@
   "main": "index.js",
   "scripts": {
     "dev": "lms dev",
-    "push": "lms push"
+    "push": "lms push",
+    "test": "vitest run --exclude \"tests/**/*.integration.test.ts\"",
+    "test:integration": "vitest run tests/confluenceSpace.integration.test.ts",
+    "test:all": "vitest run"
   },
   "author": "",
   "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
   "dependencies": {
-    "@lmstudio/sdk": "1.4.0",
-    "zod": "3.24.1"
+    "@lmstudio/sdk": "^1.5.0",
+    "@types/turndown": "^5.0.6",
+    "confluence.js": "2.2.0-dev20260318121920",
+    "turndown": "^7.2.2"
   },
   "devDependencies": {
-    "@types/node": "^20.14.8"
+    "@types/node": "^25.5.0",
+    "dotenv": "^17.3.1",
+    "vitest": "^4.1.0"
   }
 }
